@@ -149,8 +149,10 @@ class TimetableService(
         timetableRepository.lockTable(timetableId)
             ?: throw TimetableNotFoundException()
 
-        val timetable = timetableRepository.findById(timetableId)
-            .orElseThrow { TimetableNotFoundException() }
+        val timetable =
+            timetableRepository
+                .findById(timetableId)
+                .orElseThrow { TimetableNotFoundException() }
         if (user.id != timetable.userId) {
             throw TimetableModifyForbiddenException()
         }

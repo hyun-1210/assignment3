@@ -181,8 +181,8 @@ class DataGenerator(
             postLikeRepository.save(
                 PostLike(
                     userId = targetUser.id!!,
-                    postId = targetPost.id!!
-                )
+                    postId = targetPost.id!!,
+                ),
             )
         }
     }
