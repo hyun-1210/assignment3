@@ -2,6 +2,7 @@ package com.wafflestudio.spring2025.timetable.repository
 
 import com.wafflestudio.spring2025.common.enum.Semester
 import com.wafflestudio.spring2025.timetable.model.Timetable
+import org.springframework.data.jdbc.repository.query.Query
 import org.springframework.data.repository.ListCrudRepository
 
 interface TimetableRepository : ListCrudRepository<Timetable, Long> {
@@ -13,4 +14,7 @@ interface TimetableRepository : ListCrudRepository<Timetable, Long> {
         semester: Semester,
         name: String,
     ): Boolean
+
+    @Query("SELECT id FROM timetables WHERE id = :id FOR UPDATE")
+    fun lockTable(id: Long): Long?
 }

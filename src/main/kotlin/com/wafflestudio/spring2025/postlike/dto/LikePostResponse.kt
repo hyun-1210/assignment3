@@ -1,3 +1,5 @@
 package com.wafflestudio.spring2025.postlike.dto
 
-typealias LikePostResponse = Unit
+data class LikePostResponse(
+    val likeCount: Long
+)

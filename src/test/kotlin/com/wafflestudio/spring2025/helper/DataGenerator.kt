@@ -10,6 +10,8 @@ import com.wafflestudio.spring2025.course.model.Course
 import com.wafflestudio.spring2025.course.repository.CourseRepository
 import com.wafflestudio.spring2025.post.model.Post
 import com.wafflestudio.spring2025.post.repository.PostRepository
+import com.wafflestudio.spring2025.postlike.model.PostLike
+import com.wafflestudio.spring2025.postlike.repository.PostLikeRepository
 import com.wafflestudio.spring2025.timetable.model.Enroll
 import com.wafflestudio.spring2025.timetable.model.Timetable
 import com.wafflestudio.spring2025.timetable.repository.EnrollRepository
@@ -32,6 +34,7 @@ class DataGenerator(
     private val courseRepository: CourseRepository,
     private val enrollRepository: EnrollRepository,
     private val jwtTokenProvider: JwtTokenProvider,
+    private val postLikeRepository: PostLikeRepository,
 ) {
     fun generateUser(
         username: String? = null,
@@ -172,6 +175,15 @@ class DataGenerator(
         post: Post? = null,
         user: User? = null,
     ) {
-        // TODO: implement
+        val targetPost = post ?: generatePost()
+        val targetUser = user ?: generateUser().first
+        if (!postLikeRepository.existsByUserIdAndPostId(targetUser.id!!, targetPost.id!!)) {
+            postLikeRepository.save(
+                PostLike(
+                    userId = targetUser.id!!,
+                    postId = targetPost.id!!
+                )
+            )
+        }
     }
 }

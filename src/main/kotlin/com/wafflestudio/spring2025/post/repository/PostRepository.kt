@@ -19,7 +19,8 @@ interface PostRepository : CrudRepository<Post, Long> {
             u.id AS user_id,
             u.username AS user_username,
             b.id AS board_id,
-            b.name AS board_name
+            b.name AS board_name,
+            (SELECT COUNT(*) FROM post_likes pl WHERE pl.post_id = p.id) AS like_count
         FROM posts p
         JOIN users u ON p.user_id = u.id
         JOIN boards b ON p.board_id = b.id
@@ -41,7 +42,8 @@ interface PostRepository : CrudRepository<Post, Long> {
             u.id AS user_id,
             u.username AS user_username,
             b.id AS board_id,
-            b.name AS board_name
+            b.name AS board_name,
+            (SELECT COUNT(*) FROM post_likes pl WHERE pl.post_id = p.id) AS like_count
         FROM posts p
         JOIN users u ON p.user_id = u.id
         JOIN boards b ON p.board_id = b.id

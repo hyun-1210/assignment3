@@ -25,6 +25,7 @@ import com.wafflestudio.spring2025.timetable.repository.EnrollRepository
 import com.wafflestudio.spring2025.timetable.repository.TimetableRepository
 import com.wafflestudio.spring2025.user.model.User
 import org.springframework.stereotype.Service
+import org.springframework.transaction.annotation.Transactional
 import java.time.LocalDate
 import kotlin.jvm.optionals.getOrNull
 
@@ -137,15 +138,19 @@ class TimetableService(
         )
     }
 
+    @Transactional
     fun addCourse(
         user: User,
         timetableId: Long,
         courseId: Long,
     ): AddCourseResponse {
         // Exceptions
-        val timetable =
-            timetableRepository.findById(timetableId).getOrNull()
-                ?: throw TimetableNotFoundException()
+
+        timetableRepository.lockTable(timetableId)
+            ?: throw TimetableNotFoundException()
+
+        val timetable = timetableRepository.findById(timetableId)
+            .orElseThrow { TimetableNotFoundException() }
         if (user.id != timetable.userId) {
             throw TimetableModifyForbiddenException()
         }
